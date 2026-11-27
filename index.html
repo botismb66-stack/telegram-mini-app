@@ -135,21 +135,21 @@
 <body>
 <main>
   <header>
-    <h1>MB66</h1>
+    <h1>Kante</h1>
     <div class="muted">Website · Tài khoản · Mini App</div>
   </header>
 
   <div id="message" class="message"></div>
 
 <section id="publicHome" class="public-home" style="display:none">
- <div class="hero"><div class="eyebrow">MB66 · WEBSITE & MINI APP</div><h2>Chào mừng đến MB66</h2><p>Khám phá trò chơi và quản lý ví MB66 riêng. Telegram là liên kết tùy chọn.</p>
+ <div class="hero"><div class="eyebrow">MB · WEBSITE & MINI APP</div><h2>Chào mừng đến MB</h2><p>Khám phá trò chơi và quản lý ví MB riêng. Telegram là liên kết tùy chọn.</p>
  <div class="hero-actions"><button onclick="openAuth('login')">Đăng nhập</button><button class="secondary" onclick="openAuth('register')">Đăng ký</button></div></div>
- <div class="features"><div>🎮<strong>Trò chơi</strong><span>Xem danh mục trò chơi</span></div><div>💳<strong>Ví MB66</strong><span>Tự tạo khi đăng ký</span></div><div>🧾<strong>Lịch sử</strong><span>Theo dõi giao dịch</span></div></div>
+ <div class="features"><div>🎮<strong>Trò chơi</strong><span>Xem danh mục trò chơi</span></div><div>💳<strong>Ví MB</strong><span>Tự tạo khi đăng ký</span></div><div>🧾<strong>Lịch sử</strong><span>Theo dõi giao dịch</span></div></div>
  <p class="muted small">Bạn có thể xem trang chủ mà không cần đăng nhập. Tài khoản website có ví riêng số dư ban đầu 0 ₫. Liên kết Telegram là tùy chọn; ví Mini App cũ được giữ nguyên, chưa tự động gộp số dư.</p>
 </section>
 <section id="passwordPanel" class="card" style="display:none">
- <h2 id="authTitle">Đăng nhập MB66</h2>
- <label>Tên đăng nhập <input id="siteUsername" autocomplete="username" maxlength="24" placeholder="Ví dụ: mb66_user" /></label>
+ <h2 id="authTitle">Đăng nhập MB</h2>
+ <label>Tên đăng nhập <input id="siteUsername" autocomplete="username" maxlength="24" placeholder="Ví dụ: MB_user" /></label>
  <label>Mật khẩu <input id="sitePassword" type="password" autocomplete="current-password" placeholder="Tối thiểu 12 ký tự khi đăng ký" /></label>
  <p id="passwordHint" class="muted small"></p>
  <button id="passwordSubmit" class="full" onclick="submitPassword()">Đăng nhập</button>
@@ -166,7 +166,7 @@
     <p class="muted small">Chỉ xác thực qua Telegram chính thức, không nhập mật khẩu Telegram tại đây.</p><button class="secondary" onclick="goHome()">Trang chủ</button>
   </div>
 <section id="websiteWallet" class="card" style="display:none">
-  <h2>Ví MB66 của bạn</h2>
+  <h2>Ví MB của bạn</h2>
   <div class="balance"><div>SỐ DƯ VÍ WEBSITE</div><div class="amount" id="siteWalletBalance">0 ₫</div><div class="small">Mã ví: <strong id="siteWalletId"></strong></div></div>
   <p class="muted small">Ví website được tạo tự động khi đăng ký. V4 đã hỗ trợ liên kết đăng nhập, nhưng số dư Mini App cũ vẫn được giữ nguyên và chưa gộp. Nạp, rút và đặt cược trên ví website chưa được kích hoạt.</p>
   <div id="siteTelegramStatus" class="muted small"></div>
@@ -449,7 +449,7 @@
       }
       webToken=result.token;sessionStorage.setItem('mb66_web_session',webToken);
       document.getElementById('sitePassword').value='';
-      authFeedback(authMode==='register'?'Đã tạo tài khoản và ví MB66 thành công.':'Đăng nhập thành công.','success');
+      authFeedback(authMode==='register'?'Đã tạo tài khoản và ví MB thành công.':'Đăng nhập thành công.','success');
       document.getElementById('passwordPanel').style.display='none';
       if(result.accountId){showWebsiteWallet(result.wallet, result.linked);}else refresh();
     }catch(e){authFeedback(e.name==='AbortError'?'Máy chủ phản hồi quá lâu. Vui lòng kiểm tra trạng thái tài khoản trước khi thử lại.':(e.message||'Không thể kết nối máy chủ.'),'error');}
@@ -475,7 +475,7 @@
     document.getElementById('txHistory').innerHTML='<p class="muted">Lịch sử cược website chưa được hỗ trợ.</p>';
     document.getElementById('siteWalletId').textContent=wallet?.wallet_id||'Đang tải';
     document.getElementById('siteWalletBalance').textContent=Number(wallet?.balance||0).toLocaleString('vi-VN')+' ₫';
-    document.getElementById('siteTelegramStatus').textContent=linked?'Đã liên kết Telegram. Đã dùng chung danh tính MB66; số dư Mini App cũ chưa chuyển sang D1.':'Chưa liên kết Telegram (không bắt buộc).';
+    document.getElementById('siteTelegramStatus').textContent=linked?'Đã liên kết Telegram. Đã dùng chung danh tính MB; số dư Mini App cũ chưa chuyển sang D1.':'Chưa liên kết Telegram (không bắt buộc).';
     document.getElementById('linkTelegramButton').style.display=linked?'none':'inline-block';
   }
   function showWebLogin(){
@@ -719,7 +719,7 @@ function refresh() {
   if (!inTelegram) {
     document.getElementById('webLogin').style.display='none';
     document.getElementById('webAccount').style.display='block';
-    document.getElementById('webUserLabel').textContent='Tài khoản MB66';
+    document.getElementById('webUserLabel').textContent='Tài khoản MB';
   }
   loading.style.display='block';
 
