@@ -295,7 +295,7 @@
 
     <section id="games" class="section">
       <div class="tx-board">
-        <div class="tx-title">🐉 TÀI XỈU MB66</div>
+        <div class="tx-title">🐉 TÀI XỈU</div>
         <div class="tx-top"><span>💰 <span id="txBalance">...</span></span><span>🎲 x1.95</span></div>
         <div class="tx-arena">
           <div class="tx-side"><h3>TÀI</h3><input id="txStakeTai" type="text" inputmode="numeric" autocomplete="off" value="100" aria-label="Tiền cược Tài"><button class="txBetButton" onclick="txPlaceBet('TAI')">CƯỢC TÀI</button></div>
@@ -420,9 +420,9 @@
     document.getElementById('publicHome').style.display='none';
     document.getElementById('webLogin').style.display='none';
     document.getElementById('passwordPanel').style.display='block';
-    document.getElementById('authTitle').textContent=mode==='register'?'Đăng ký tài khoản MB66':'Đăng nhập MB66';
+    document.getElementById('authTitle').textContent=mode==='register'?'Đăng ký tài khoản':'Đăng nhập';
     document.getElementById('passwordSubmit').textContent=mode==='register'?'Tạo tài khoản':'Đăng nhập';
-    document.getElementById('passwordHint').textContent=mode==='register'?'Đăng ký thành công sẽ tự động tạo ví MB66 số dư 0 ₫. Telegram không bắt buộc.':'Dùng tài khoản website hoặc đăng nhập nhanh bằng Telegram.';
+    document.getElementById('passwordHint').textContent=mode==='register'?'Đăng ký thành công sẽ tự động tạo ví MB số dư 0 ₫. Telegram không bắt buộc.':'Dùng tài khoản website hoặc đăng nhập nhanh bằng Telegram.';
     loadTelegramWidget('telegramWidgetPassword');
   }
   async function submitPassword(){
